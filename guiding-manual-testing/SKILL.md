@@ -86,6 +86,8 @@ Message format:
 <what to paste back — the output, or what the screen shows after>
 ```
 
+Write the prose of each message by the ASD-STE100 writing rules. One instruction per sentence, in the imperative. At most 20 words in an instruction sentence and 25 words in a description sentence, not counting commands, queries and UI paths. Condition before instruction. One term for one thing. Keep the articles. Apply the rules, not the approved-word dictionary: software terms stay as they are.
+
 A UI step is still one action: one screen's worth of clicks toward a single
 observable result, not a tour of the flow.
 
