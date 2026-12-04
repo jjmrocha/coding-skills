@@ -37,7 +37,8 @@ Turn ambiguous ideas into concrete, validated designs through Socratic dialogue.
 ### How to split
 
 - A sub-task is a step of behavior, not a piece of code. When it is done, the code works, its tests pass, and the user can review it alone. "Add the constants" is not a sub-task. "Compute the surcharge for one order, with tests" is.
-- The first sub-task is the smallest part of the feature that works alone. Each later one adds one behavior on top of the previous ones.
+- Order the sub-tasks from the least complex to the most complex. The first sub-task is the simplest part of the feature that works alone. Each later one adds one behavior on top of the previous ones. The simple sub-tasks come first so the user learns the scope and the system before the hard ones.
+- A sub-task that must find or decide several things before it can do its work is several sub-tasks. Make each lookup or decision its own sub-task. Example: "create a credit memo" needs the liable client, then that client's billing configuration for the billing date, then the memo itself. That is three sub-tasks, not one.
 - Give every open design question to the first sub-task that needs its answer. Do not ask it earlier.
 - Propose at least two sub-tasks. The user may merge them. You may not.
 
@@ -47,6 +48,8 @@ Turn ambiguous ideas into concrete, validated designs through Socratic dialogue.
 | "The parts can't work on their own" | You are splitting by pieces of code. Split by behavior. |
 | "Splitting only adds overhead" | Small parts are easier to review, and a change of direction costs less. |
 | "I'll settle all the questions now" | Questions for later sub-tasks wait for those sub-tasks. Their answers may change after the earlier parts are built. |
+| "The core part matters most, so it goes first" | Importance does not set the order. Simple parts go first so the user learns the system before the hard part. |
+| "This sub-task is complex, but it is one behavior" | Each lookup or decision it needs is a behavior. Split it. |
 
 ### Steps
 
