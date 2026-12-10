@@ -144,7 +144,7 @@ Undocumented suppressions stay at original severity — the absence of rationale
 | trivy | 0.50 | failed (2 CVEs) | |
 
 ## In plain words
-<Written for a reader who has not opened the code. Complete sentences, no tags. Say what each function, type or term is the first time it appears.>
+<Written for a reader who has not opened the code. Complete sentences, no tags. Say what each function, type or term is the first time it appears. Write the prose by the ASD-STE100 writing rules. One instruction per sentence, in the imperative. At most 20 words in a step and 25 words in a description, not counting citations, commands and code. Condition before instruction. One term for one thing. Keep the articles. Apply the rules, not the approved-word dictionary: software terms stay as they are.>
 
 <One sentence on the overall state of the code.>
 

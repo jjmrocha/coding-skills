@@ -31,7 +31,7 @@ For codebase questions, load the *actual* symbol — don't recall it:
 
 ## Output
 
-Answer + cited source. For non-trivial findings, add confidence and named gaps. The deliverable is the answer — stop there. If the user then wants to act on it, that's a separate step (e.g. **using-software-specialists** to plan and implement).
+Answer + cited source. For non-trivial findings, add confidence and named gaps. The deliverable is the answer — stop there. Write the answer's prose by the ASD-STE100 writing rules. One instruction per sentence, in the imperative. At most 20 words in a step and 25 words in a description, not counting citations, commands and code. Condition before instruction. One term for one thing. Keep the articles. Apply the rules, not the approved-word dictionary: software terms stay as they are. If the user then wants to act on it, that's a separate step (e.g. **using-software-specialists** to plan and implement).
 
 ## Red Flags
 

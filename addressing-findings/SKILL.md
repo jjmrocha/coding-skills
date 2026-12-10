@@ -27,9 +27,9 @@ Walk a findings list one item at a time: explain, propose, stop. The user decide
 
 Load the specialist the finding names; if it names none, pick one through `using-software-specialists`. Put `Using <specialist> specialist` directly above the finding header.
 
-Full form:
+Write for a reader who has not opened the file. Use complete sentences. Say what each function, type or term is the first time it appears. Restate the finding in your own plain words. Do not copy the report's tags or wording. Write the prose by the ASD-STE100 writing rules. One instruction per sentence, in the imperative. At most 20 words in a step and 25 words in a description, not counting citations, commands and code. Condition before instruction. One term for one thing. Keep the articles. Apply the rules, not the approved-word dictionary: software terms stay as they are.
 
-Write for a reader who has not opened the file. Use complete sentences. Say what each function, type or term is the first time it appears. Restate the finding in your own plain words. Do not copy the report's tags or wording.
+Full form:
 
 1. **`## Finding N of M: <plain-language title>`** (PR comment: add `— <author>, #<comment id>`)
 2. **Context** — one or two sentences: what this code does and who calls it.
