@@ -1,10 +1,10 @@
 # analyze-code — references
 
-Heavy reference material for `analyze-code`. Load the security exclusions from Step 5, the tooling and skip-path sections from Step 6, or any section when a finding needs the detail.
+Heavy reference material for `analyze-code`. Load the security exclusions from Step 5, the tooling and skip-path sections from Step 7, or any section when a finding needs the detail.
 
 ## Tooling discovery paths
 
-When Step 6 runs, search for the project's authoritative command list in this order. First match wins, but check all sources if rules conflict:
+When Step 7 runs, search for the project's authoritative command list in this order. First match wins, but check all sources if rules conflict:
 
 1. `.github/workflows/*.yml`, `.gitlab-ci.yml`, `.circleci/config.yml`, `buildkite/pipeline.yml` — CI workflows
 2. `Makefile`, `justfile`, `Taskfile.yml` — task runners
@@ -30,7 +30,7 @@ Trigger these when the listed file type appears in scope. Run each that is insta
 | Any text file | `gitleaks` (secret scan), `semgrep` (custom rule sets) |
 | Any source file | the project's language linter (delegated to `style-checker`) |
 
-If a project ships relevant files but none of these scanners is configured or installed, the absence is itself a Medium finding (Step 6 "no tooling configured" rule).
+If a project ships relevant files but none of these scanners is configured or installed, the absence is itself a Medium finding (Step 7 "no tooling configured" rule).
 
 ## Skip-path patterns
 
@@ -40,7 +40,7 @@ Exclude these from per-file analysis. File **presence** and version pinning rema
 - Build output: `dist/`, `build/`, `out/`, `.next/`, `.nuxt/`
 - Generated code: `*.pb.go`, `*_pb2.py`, `*_pb2_grpc.py`, `*_generated.*`, `*.gen.go`, `*.g.dart`
 - Minified bundles: `*.min.js`, `*.min.css`
-- Lockfile **contents** (the file's existence is still a Step 6 signal)
+- Lockfile **contents** (the file's existence is still a Step 7 signal)
 
 A finding inside a skipped path is only valid if the user explicitly asked for the path to be analyzed.
 

@@ -78,3 +78,5 @@ If no reference exists for the project's language, apply the principles above an
 | `.Maybe()` / optional expectations on the calls that *are* the contract | Register every call explicitly; a test that passes whether or not the rollback happened verifies nothing |
 | Boolean flags in the table that the loop body turns into mock expectations | Put the expectations in the case (a `prepareMock` closure or equivalent) so the reader sees exactly which calls the scenario makes |
 | Following the neighbouring tests when the project names reference files | The references win; neighbours may be legacy |
+| Throwaway test data (`"foo"`, `"test123"`, `x`) | Use realistic values from the domain, so the data shows what the test means |
+| Separate tests that differ only in input and expected values | Merge them into one table-driven or parameterized test, with one row per scenario |

@@ -90,13 +90,17 @@ Don't inflate severity. Low stays Low. Reserve Critical for real blast radius.
    - **Security:** hardcoded secrets are Critical; a missing rotation/Vault reference where one is expected is High. **Apply the exclusions and precedents in [references.md](references.md) before emitting any security finding** — they suppress the known false-positive classes. When exposure depends on runtime configuration (an optional guard, enabled plugins, feature flags), read the configuration the code runs with if you can reach it, and say which state each finding assumes.
    - **Style:** load `style-checker` — it owns linter discovery, severity mapping, and conflict-resolution.
 
-6. **Run configured tooling** — for every linter, formatter, scanner, or test suite the project ships, **you must run it — "looked at the code" is not a substitute**.
+6. **Test review** (skip if the scope adds or changes no tests) — load `writing-unit-tests`. Check that every test the scope adds or changes follows the best practices described in the skill and adds value. Pay attention to the names of the tests.
+
+   Severity: **Low**
+
+7. **Run configured tooling** — for every linter, formatter, scanner, or test suite the project ships, **you must run it — "looked at the code" is not a substitute**.
    - **Discovery path:** See [references.md](references.md) for the full ordering.
    - **Per file-type scanners:** Full matrix in [references.md](references.md).
    - Fold tool failures into findings at their natural severity (failing security test → Critical; lint nit → Low). Tooling configured but currently red is itself a finding. **Tooling configured but not invoked by CI is a Medium "CI hygiene" finding.** No tooling configured at all where relevant files exist is the same severity.
    - **Test suite execution:** report pass/fail counts, skipped-test list, and **new failures vs. the base SHA**. Flakiness analysis and perf timing are out of scope (use the `verify` skill).
 
-7. **Verify** — everything Steps 2–5 produced is a *candidate*, not a finding.
+8. **Verify** — everything Steps 2–6 produced is a *candidate*, not a finding.
 
    Dedup candidates pointing at the same line and mechanism, keeping the one with the most concrete evidence. Then adjudicate each survivor with **one verifier subagent** that has not seen the finder's reasoning — independence is the whole mechanism; a self-check in the same context only re-confirms itself. Asking for this review is asking for its verifier subagents, so start them without waiting for a separate request. Each verifier returns exactly one verdict:
 
@@ -110,11 +114,11 @@ Don't inflate severity. Low stays Low. Reserve Critical for real blast radius.
 
    Keep Confirmed and Plausible; drop Refuted. **The verdict is the `Confidence` value in the report schema** — never assert confidence without a verifier verdict behind it.
 
-   **Not verified:** Step 6 tool output. A linter error or a failing test is ground truth and goes straight to the report.
+   **Not verified:** Step 7 tool output. A linter error or a failing test is ground truth and goes straight to the report.
 
    If the `Agent` tool is unavailable, verify each candidate yourself, sequentially, re-deriving it from its reference rather than from your earlier reasoning — and say in the report that verification was single-pass, so nobody is misled about what ran.
 
-8. **Synthesize & deliver** — group, dedupe, rank by severity. Tag each finding `scope: system` or `scope: code`. Output two severity-ordered lists: **System-level findings** then **Code-level findings**. Cap Low at 10 per lens and Medium at 15 per lens; if hit, emit a meta-finding noting the truncation. Critical/High are uncapped.
+9. **Synthesize & deliver** — group, dedupe, rank by severity. Tag each finding `scope: system` or `scope: code`. Output two severity-ordered lists: **System-level findings** then **Code-level findings**. Cap Low at 10 per lens and Medium at 15 per lens; if hit, emit a meta-finding noting the truncation. Critical/High are uncapped.
 
 ## False-Positive Markers
 
@@ -225,7 +229,7 @@ The bad form is unusable: no file:line, no confidence, no scope, no evidence, no
 | Treating convention drift as a style nit | Convention drift is Medium, not Low |
 | Findings without file:line / evidence / specialist | Use the schema; ship the bad-finding form and the audit is wasted |
 | Honoring an undocumented `nolint` | Suppression without a stated reason stays at original severity |
-| **Asserting `Confidence` without a verifier verdict** | Run Step 7 — self-assessed confidence is the finder marking its own work |
+| **Asserting `Confidence` without a verifier verdict** | Run Step 8 — self-assessed confidence is the finder marking its own work |
 | **Searching for duplicates by name** | Duplicates rarely share a name with what they duplicate. Search by behavior (Step 4b) |
 | **"No existing equivalent found" with no searches named** | An unstated search is an unrun search. List what you ran |
 | **A duplication finding that names no incumbent** | Not a duplication finding. Drop it or downgrade to convention drift |
