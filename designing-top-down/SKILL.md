@@ -11,7 +11,7 @@ description: Use when implementing a feature, tool, or function that needs more 
 
 1. **State the goal as you would explain it to someone.** Say what goes in and what comes out, in a few sentences. When something in the goal is unclear, ask the person who gave you the task. If the unclear part changes the top function, stop until you have the answer. If it only touches one lower function, leave that function for later and work on another.
 
-2. **Write the template.** Write the top function in real code. Call a new function for each step you have not solved yet, and give it the signature you think it needs. Write each unsolved function as a stub, so the file runs:
+2. **Write the template in your reply, before you write or edit any file.** The template is the top function in real code. It calls a new function for each step you have not solved yet. Under the code, write a `designing-interfaces` contract for each of those new functions, and check each contract against that skill's principles. The template is each contract's USE. Do not wait for approval. Then write the template to the file, with each unsolved function as a stub, so the file runs:
 
    ```python
    def find_files_by_mask(mask):
@@ -60,5 +60,7 @@ Then `find_files_by_mask` gets the same treatment, and is finished before `file_
 Read the top function out loud. It should sound like the explanation from step 1. If it also parses, sorts, filters, or formats inline, those are steps that were never split out. Move each into its own function.
 
 ## Other skills
+
+`designing-interfaces` designs the signature of every stub, not only the top function.
 
 `writing-unit-tests` writes the tests once the code works. This skill decides the order in which functions are written and how the code is split.

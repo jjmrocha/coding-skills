@@ -37,7 +37,7 @@ Backend and Frontend implementation can run in parallel against an agreed API co
 
 **Tests come after the code.** Once the code works, write its tests with `writing-unit-tests`, still during Implementation. The Testing phase hardens them — edge cases, test levels, flakiness, CI.
 
-**Implementation:** load `designing-top-down` and `coding-discipline`. If `kb_path` is configured, also load `knowledge-base` first.
+**Implementation:** before you write any code, invoke `designing-top-down` and `coding-discipline` with the Skill tool. Naming them in your plan is not loading them. If `kb_path` is configured, also load `knowledge-base` first.
 
 **If the user provides a feature plan from `brainstorm`** (a plan file with a sub-task table), implement the `in progress` sub-task from the spec saved in its section. If that sub-task has no saved spec, stop and send the work back to `brainstorm`.
 
